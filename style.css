@@ -1,0 +1,234 @@
+/* --- 🎨 全体のベースデザイン（JPTIERSダーク） --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #0b0e14; /* 画像のようなさらに深い黒 */
+    color: #c9d1d9;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- ⚓ ナビゲーションヘッダー --- */
+.site-header {
+    background-color: #12161f;
+    padding: 15px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-bottom: 1px solid #1f242e;
+    margin-bottom: 40px;
+}
+
+@media (min-width: 992px) {
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.logo-area h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0f6fc;
+}
+
+.highlight { color: #ff5e97; } /* 今回はロゴのアクセントをピンク調に */
+
+.main-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.main-nav .nav-btn {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #8b949e;
+    border: 1px solid #212630;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.main-nav .nav-btn:hover {
+    background-color: #1f2532;
+    color: #f0f6fc;
+}
+
+.main-nav .nav-btn.active {
+    background-color: #234275; /* JPTIERS風の落ち着いたアクティブブルー */
+    color: #f0f6fc;
+    border-color: #388bfd;
+}
+
+/* --- 🏆 ヘッダータイトル --- */
+.ranking-header { margin-bottom: 25px; }
+.ranking-header h2 { font-size: 26px; color: #f0f6fc; margin-bottom: 5px; }
+.ranking-header p { color: #6e7681; font-size: 14px; }
+
+/* --- 📊 テーブル（表）の装飾 --- */
+.table-wrapper {
+    background-color: #11151d;
+    border-radius: 12px;
+    overflow-x: auto;
+    border: 1px solid #1f242e;
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 1000px;
+}
+
+.ranking-table th {
+    background-color: #141a24;
+    color: #6e7681;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 16px 20px;
+    border-bottom: 2px solid #1f242e;
+}
+
+.ranking-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #161b24;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.ranking-table tbody tr:hover {
+    background-color: #151b26;
+}
+
+.col-rank { width: 65px; text-align: center; }
+.col-player { width: 220px; }
+.col-points { width: 130px; }
+
+/* 🔢 順位バッジ */
+.rank-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    background-color: #1c212c;
+    color: #8b949e;
+}
+.rank-1 { color: #ffca28; background: none; font-size: 18px; } /* 1位は数字自体をゴールドに */
+.rank-2 { color: #e0e0e0; background: none; font-size: 16px; }
+.rank-3 { color: #bcaaa4; background: none; font-size: 15px; }
+
+/* 👤 プレイヤーと顔スキン画像 */
+.player-info { display: flex; align-items: center; gap: 10px; }
+.player-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background-color: #1c212c;
+    image-rendering: pixelated; /* ドット絵がクッキリする魔法のコード */
+}
+.mc-id { font-weight: 600; color: #f0f6fc; font-size: 14px; }
+
+/* 💎 スコアタグ */
+.points-tag {
+    background-color: rgba(255, 94, 151, 0.08);
+    color: #ff85b2;
+    border: 1px solid rgba(255, 94, 151, 0.25);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* --- 🛡️ JPTIERS完全再現：縦並びのバッジ構造 --- */
+.badge-container {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px; /* アイコンと文字の隙間 */
+}
+
+.badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%; /* 正円 */
+}
+
+.badge-icon {
+    font-size: 16px;
+}
+
+/* 文字（HT1など）のデザイン設定 */
+.badge-text {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* 🔵 High Tier (HT) : 青グラデーションベース */
+.bg-ht {
+    background: radial-gradient(circle, #2251a3 0%, #112952 100%);
+}
+
+/* 🔴 Low Tier (LT) : 赤グラデーションベース */
+.bg-lt {
+    background: radial-gradient(circle, #a82c2c 0%, #591616 100%);
+}
+
+/* ⚪ ティアなし */
+.unranked {
+    color: #3e4652;
+    font-size: 14px;
+}
+
+/* --- 🌟 画像を再現した「枠線」と「文字」のカラー4パターン --- */
+
+/* 🥇 1位 (HT1/LT1) : ゴールド枠 */
+.border-tier1 {
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+.border-tier1-text { color: #ffd700; }
+
+/* 🥈 2位 (HT2/LT2) : シルバー枠 */
+.border-tier2 {
+    border: 2px solid #b0bec5;
+    box-shadow: 0 0 8px rgba(176, 190, 197, 0.4);
+}
+.border-tier2-text { color: #b0bec5; }
+
+/* 🥉 3位 (HT3/LT3) : ブロンズ枠 */
+.border-tier3 {
+    border: 2px solid #ff9800;
+    box-shadow: 0 0 8px rgba(255, 152, 0, 0.4);
+}
+.border-tier3-text { color: #ff9800; }
+
+/* 🧊 4位と5位 : ライトブルー枠 */
+.border-tier45 {
+    border: 2px solid #4fc3f7;
+    box-shadow: 0 0 6px rgba(79, 195, 247, 0.3);
+}
+.border-tier45-text { color: #4fc3f7; }
+
+
+/* ⏳ その他ステータス */
+.status-msg { text-align: center; padding: 40px !important; color: #6e7681; }
+.error-msg { color: #f85149; }

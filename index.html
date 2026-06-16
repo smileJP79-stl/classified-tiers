@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASSIFIED TIERS - PvP Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo-area">
+            <span class="logo-icon">🔮</span>
+            <h1>CLASSIFIED <span class="highlight">TIERS</span></h1>
+        </div>
+        <nav class="main-nav">
+            <button class="nav-btn active" onclick="switchTab('overall')">🏆 Overall</button>
+            <button class="nav-btn" onclick="switchTab('Sword')">⚔️ Sword</button>
+            <button class="nav-btn" onclick="switchTab('Vanilla')">⚔️ Vanilla</button>
+            <button class="nav-btn" onclick="switchTab('UHC')">⚔️ UHC</button>
+            <button class="nav-btn" onclick="switchTab('NethOP')">🔮 NethOP</button>
+            <button class="nav-btn" onclick="switchTab('Mace')">🔨 Mace</button>
+            <button class="nav-btn" onclick="switchTab('Pot')">🧪 Pot</button>
+            <button class="nav-btn" onclick="switchTab('Axe')">🪓 Axe</button>
+            <button class="nav-btn" onclick="switchTab('SMP')">🌲 SMP</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="ranking-header">
+            <h2 id="ranking-title">🏆 Overall Rankings</h2>
+            <p id="ranking-desc">すべてのキットの合計ポイントによる総合ランキングです</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="ranking-table">
+                <thead id="table-head"></thead>
+                <tbody id="ranking-body">
+                    <tr>
+                        <td class="status-msg">読み込み中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        let currentTab = 'overall';
+        let apiData = null;
+
+        // 💡 キットごとのアイコンを決める設定
+        const kitIcons = {
+            'Sword': '⚔️', 'Vanilla': '⚔️', 'UHC': '⚔️',
+            'NethOP': '🔮', 'Mace': '🔨', 'Pot': '🧪', 'Axe': '🪓', 'SMP': '🌲'
+        };
+
+        // ✨ 画像を再現した「超カッコいいバッジ」を作る関数
+        function createBadgeHtml(rankStr, kitName) {
+            if (!rankStr || rankStr === 'Unranked' || rankStr === '-') {
+                return `<span class="badge unranked">-</span>`;
+            }
+            
+            // HTかLTかで中身の赤・青グラデーションを決める
+            const bgClass = rankStr.startsWith('HT') ? 'bg-ht' : 'bg-lt';
+            
+            // ティアの数字（1〜5）によって枠線の色（クラス名）を分ける
+            let borderClass = 'border-tier45'; // デフォルトは4と5（水色）
+            if (rankStr.endsWith('1')) borderClass = 'border-tier1'; // 金
+            if (rankStr.endsWith('2')) borderClass = 'border-tier2'; // 銀
+            if (rankStr.endsWith('3')) borderClass = 'border-tier3'; // 銅
+
+            const icon = kitIcons[kitName] || '⚔️';
+
+            // バッジの中に「アイコン」と「ティア名」を縦に並べる
+            return `
+                <div class="badge-container">
+                    <div class="badge ${bgClass} ${borderClass}">
+                        <span class="badge-icon">${icon}</span>
+                    </div>
+                    <span class="badge-text ${borderClass}-text">${rankStr}</span>
+                </div>
+            `;
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            renderTable();
+        }
+
+        async function fetchRankings() {
+            try {
+                const response = await fetch('http://localhost:5000/api/ranking');
+                if (!response.ok) throw new Error();
+                apiData = await response.json();
+                renderTable();
+            } catch (error) {
+                document.getElementById('ranking-body').innerHTML = `
+                    <tr><td class="status-msg error-msg">⚠️ ボットからデータを受け取れません。main.pyを起動してね！</td></tr>
+                `;
+            }
+        }
+
+        function renderTable() {
+            if (!apiData) return;
+            const tableHead = document.getElementById('table-head');
+            const rankingBody = document.getElementById('ranking-body');
+            const rankingTitle = document.getElementById('ranking-title');
+            const rankingDesc = document.getElementById('ranking-desc');
+
+            if (currentTab === 'overall') {
+                rankingTitle.innerHTML = `🏆 Overall Rankings`;
+                rankingDesc.innerHTML = `すべてのキットの合計ポイントによる総合ランキングです`;
+
+                tableHead.innerHTML = `
+                    <tr>
+                        <th class="col-rank">#</th>
+                        <th class="col-player">PLAYER</th>
+                        <th class="col-points">POINTS</th>
+                        <th>Sword</th><th>Vanilla</th><th>UHC</th><th>NethOP</th><th>Mace</th><th>Pot</th><th>Axe</th><th>SMP</th>
+                    </tr>
+                `;
+
+                rankingBody.innerHTML = '';
+                apiData.overall.forEach((player, index) => {
+                    const tr = document.createElement('tr');
+                    let rankNum = index + 1;
+                    const avatarUrl = (player.mc_id && player.mc_id !== 'Unknown') 
+                        ? `https://minotar.net/avatar/${player.mc_id}/34` : `https://minotar.net/avatar/char/34`;
+
+                    tr.innerHTML = `
+                        <td class="col-rank"><span class="rank-number rank-${rankNum}">${rankNum}</span></td>
+                        <td class="col-player">
+                            <div class="player-info">
+                                <img src="${avatarUrl}" class="player-avatar">
+                                <span class="mc-id">${player.mc_id}</span>
+                            </div>
+                        </td>
+                        <td class="col-points"><span class="points-tag">${player.total_pts} PTS</span></td>
+                        <td>${createBadgeHtml(player.details['Sword']?.rank, 'Sword')}</td>
+                        <td>${createBadgeHtml(player.details['Vanilla']?.rank, 'Vanilla')}</td>
+                        <td>${createBadgeHtml(player.details['UHC']?.rank, 'UHC')}</td>
+                        <td>${createBadgeHtml(player.details['NethOP']?.rank, 'NethOP')}</td>
+                        <td>${createBadgeHtml(player.details['Mace']?.rank, 'Mace')}</td>
+                        <td>${createBadgeHtml(player.details['Pot']?.rank, 'Pot')}</td>
+                        <td>${createBadgeHtml(player.details['Axe']?.rank, 'Axe')}</td>
+                        <td>${createBadgeHtml(player.details['SMP']?.rank, 'SMP')}</td>
+                    `;
+                    rankingBody.appendChild(tr);
+                });
+            } else {
+                const kitName = currentTab;
+                rankingTitle.innerHTML = `${kitIcons[kitName]} ${kitName} Rankings`;
+                rankingDesc.innerHTML = `${kitName} キットの所持ティアごとのランキングです`;
+
+                tableHead.innerHTML = `
+                    <tr>
+                        <th class="col-rank">#</th>
+                        <th class="col-player">PLAYER</th>
+                        <th class="col-points">KIT TIER</th>
+                        <th class="col-points">TIER POINTS</th>
+                    </tr>
+                `;
+
+                rankingBody.innerHTML = '';
+                const kitList = apiData.kit_rankings[kitName] || [];
+
+                kitList.forEach((player, index) => {
+                    const tr = document.createElement('tr');
+                    let rankNum = index + 1;
+                    const avatarUrl = (player.mc_id && player.mc_id !== 'Unknown') 
+                        ? `https://minotar.net/avatar/${player.mc_id}/34` : `https://minotar.net/avatar/char/34`;
+
+                    tr.innerHTML = `
+                        <td class="col-rank"><span class="rank-number rank-${rankNum}">${rankNum}</span></td>
+                        <td class="col-player">
+                            <div class="player-info">
+                                <img src="${avatarUrl}" class="player-avatar">
+                                <span class="mc-id">${player.mc_id}</span>
+                            </div>
+                        </td>
+                        <td>${createBadgeHtml(player.rank, kitName)}</td>
+                        <td class="col-points"><span class="points-tag">${player.pts} PTS</span></td>
+                    `;
+                    rankingBody.appendChild(tr);
+                });
+            }
+        }
+
+        fetchRankings();
+        setInterval(fetchRankings, 15000); // 15秒ごとに超高速自動更新！
+    </script>
+</body>
+</html>
