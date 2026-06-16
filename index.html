@@ -93,7 +93,7 @@
 
         async function fetchRankings() {
             try {
-                const response = await fetch('http://localhost:5000/api/ranking');
+                const response = await fetch('http://lhttps://classified-bot-sake.onrender.com//api/ranking');
                 if (!response.ok) throw new Error();
                 apiData = await response.json();
                 renderTable();
@@ -191,7 +191,7 @@
         }
 
         fetchRankings();
-        setInterval(fetchRankings, 15000); // 15秒ごとに超高速自動更新！
+        setInterval(fetchRankings, 30000); // 15秒ごとに超高速自動更新！
     </script>
 </body>
 </html>
