@@ -93,7 +93,7 @@
 
         async function fetchRankings() {
             try {
-                const response = await fetch('http://lhttps://classified-bot-sake.onrender.com/api/ranking');
+                const response = await fetch('https://classified-bot-sake.onrender.com/api/ranking');
                 if (!response.ok) throw new Error();
                 apiData = await response.json();
                 renderTable();
